@@ -39,6 +39,10 @@ return [
 			'title'       => 'Conditional Logic',
 			'description' => 'Extra options in the Bricks element Conditions panel, listed under the SocialBUMP group.',
 		],
+		'builder'    => [
+			'title'       => 'Builder Tweaks',
+			'description' => 'Changes to how the Bricks builder works while you edit.',
+		],
 		'extras'     => [
 			'title'       => 'Extras',
 			'description' => 'Other tweaks to how Bricks works.',

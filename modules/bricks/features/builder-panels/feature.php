@@ -8,7 +8,7 @@ return [
 	'title'       => 'Clean Builder Panels',
 	'description' => 'Stops WPCodeBox CSS snippets styling the Bricks builder\'s own panels and popups. The canvas still gets them.',
 	'type'        => 'tweak',
-	'section'     => 'extras',
+	'section'     => 'builder',
 	'default'     => true,
 
 	'boot' => function ( $module ) {

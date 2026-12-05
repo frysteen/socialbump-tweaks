@@ -1,0 +1,176 @@
+/*
+ * Google Reviews module: only what is this module's own. Pages, cards,
+ * buttons, the bar, popups and toasts are the framework's (ui.css). Colours
+ * are SocialBUMP UI tokens with light fallbacks, so the review list and edit
+ * screens (WordPress's own, without body.sb-ui) read right too.
+ */
+
+/* Cards in a grid */
+/*
+ * Cards that need more room, such as a business card's details (Sam, 17
+ * November 2026): two across from about 980px, three only from about 1490px.
+ * Two classes, so it wins over the framework's .sb-tweaks-grid (320px)
+ * whichever stylesheet loads last.
+ */
+.sb-tweaks-grid.sbgr-grid-wide { grid-template-columns: repeat(auto-fill, minmax(min(100%, 480px), 1fr)); }
+.sbgr-biz-grid, .sbgr-empty { margin-top: 24px; }
+.sbgr-empty { display: grid; justify-items: center; gap: 12px; }
+.sbgr-empty p { margin: 0; }
+
+/* Three figures across the top of a card */
+.sbgr-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 14px 0 16px; }
+.sbgr-stat { padding: 10px 12px; border-radius: var(--sbui-r, 8px); background: var(--sbui-surface-2, #f8f9f5); }
+.sbgr-stat span { display: block; color: var(--sbui-text-3, #80857a); font-size: 12px; }
+.sbgr-stat strong { display: block; margin-top: 2px; color: var(--sbui-text, #16171d); font-size: 18px; font-weight: 600; }
+
+/* Short name popup */
+.sbgr-slug-wrap { margin: 4px 0 16px; }
+.sbgr-slug-wrap .sbgr-slug-input { width: 100%; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+/* Held here above Google's count: Google has likely removed some. */
+.sbgr-stat.is-warning { background: var(--sbui-warn-soft, #fff7d6); box-shadow: inset 0 0 0 1px var(--sbui-warn-line, #ffe17a); cursor: help; }
+.sbgr-stat.is-warning span,
+.sbgr-stat.is-warning strong { color: var(--sbui-warn, #8a6500); }
+.sbgr-stat.is-warning span { display: flex; gap: 6px; align-items: center; }
+.sbgr-stat.is-warning svg { width: 14px; height: 14px; flex: none; }
+
+/* Label and value rows */
+.sbgr-details { margin: 0 0 16px; }
+.sbgr-detail { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 12px; padding: 7px 0; border-top: 1px solid var(--sbui-border, #e1e4db); }
+.sbgr-detail:first-child { border-top: 0; }
+.sbgr-detail dt { color: var(--sbui-text-3, #80857a); }
+.sbgr-detail dd { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.sbgr-mono { font-family: var(--sbui-mono, ui-monospace, Menlo, Consolas, monospace); font-size: 12px; background: none; padding: 0; }
+.sbgr-muted { color: var(--sbui-text-3, #80857a); }
+.sbgr-new { color: var(--sbui-ok, #4a7c04); }
+.sbgr-verified { display: inline-flex; color: var(--sbui-info, #0b6bc4); vertical-align: middle; }
+
+/* Card footers: buttons on one row, Actions on the right */
+.sbgr-card-foot { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: auto; }
+.sbgr-card-foot form { margin: 0; }
+.sbgr-card-foot .sb-ui-dropdown { margin-left: auto; }
+.sbgr-biz, .sbgr-backup, .sbgr-danger { display: flex; flex-direction: column; }
+.sbgr-inline { display: inline-flex; gap: 8px; align-items: center; margin: 0; }
+.sbgr-inline-field { display: inline-flex; gap: 6px; align-items: center; }
+.button .sbgr-icon, .button svg { vertical-align: middle; }
+.button.button-small svg { margin-right: 4px; }
+
+/* Sync settings form */
+.sbgr-form { display: grid; gap: 14px; margin: 0; }
+.sbgr-field { display: grid; gap: 6px; }
+.sbgr-field > span { font-weight: 600; }
+.sbgr-field select, .sbgr-field input[type="number"] { max-width: 260px; }
+.sbgr-form__save { margin: 4px 0 0; }
+
+/* Backup file */
+.sbgr-upload { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0 0; padding-top: 14px; border-top: 1px solid var(--sbui-border, #e1e4db); }
+
+/* Tables that can scroll on a phone */
+.sbgr-table-wrap { overflow-x: auto; }
+.sbgr-avatar { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
+
+/* Copy chips on Shortcodes */
+.sbgr-chip {
+	cursor: pointer;
+	padding: 4px 9px;
+	border: 1px solid var(--sbui-border, #e1e4db);
+	border-radius: var(--sbui-r-sm, 6px);
+	background: var(--sbui-surface-2, #f8f9f5);
+	color: var(--sbui-text, #16171d);
+	font-family: var(--sbui-mono, ui-monospace, Menlo, Consolas, monospace);
+	font-size: 12px;
+	text-align: left;
+}
+.sbgr-chip:hover, .sbgr-chip.is-copied { border-color: var(--sbui-green, #85df07); background: var(--sbui-green-soft, #effcdd); }
+.sbgr-note { margin: 0 0 24px; }
+
+/* The banner on WordPress's review screens */
+.sbgr-banner { clear: both; margin: 0 20px 0 2px; } /* below Screen Options, so it spans the list's full width */
+
+/* The banner names the page, so WordPress's own heading above the list goes */
+.post-type-sbgr_review .wrap > h1.wp-heading-inline { display: none; }
+.post-type-sbgr_review .wrap > .page-title-action { margin-left: 0; }
+
+/* The review list */
+.wp-list-table th.column-sbgr_avatar,
+.wp-list-table td.column-sbgr_avatar { width: 44px; padding: 8px 0 8px 10px; vertical-align: middle; }
+.wp-list-table th.column-sbgr_stars, .wp-list-table td.column-sbgr_stars { width: 100px; }
+.wp-list-table th.column-sbgr_reply, .wp-list-table td.column-sbgr_reply { width: 22%; }
+.wp-list-table th.column-sbgr_source, .wp-list-table td.column-sbgr_source { width: 80px; }
+.wp-list-table th.column-sbgr_date, .wp-list-table td.column-sbgr_date { width: 110px; }
+.wp-list-table th.column-title, .wp-list-table td.column-title { width: 190px; }
+.wp-list-table td.column-sbgr_avatar img.sbgr-avatar-col,
+.wp-list-table td.column-sbgr_avatar span.sbgr-initial { display: block; width: 34px; height: 34px; border-radius: 50%; object-fit: cover; }
+.wp-list-table td.column-sbgr_avatar span.sbgr-initial { background: var(--sbui-surface-3, #eef0ea); color: var(--sbui-text-2, #4c5148); font-weight: 600; line-height: 34px; text-align: center; }
+.sbgr-stars { color: #dba617; letter-spacing: 1px; white-space: nowrap; }
+.sbgr-stars-off { color: var(--sbui-border-strong, #c8ccc0); }
+
+/* Review Details box on the edit screen */
+.sbgr-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; margin-top: 8px; }
+.sbgr-grid .sbgr-full { grid-column: 1 / -1; }
+.sbgr-grid label { display: block; margin-bottom: 4px; font-weight: 600; }
+.sbgr-grid input[type="text"], .sbgr-grid input[type="url"], .sbgr-grid input[type="number"],
+.sbgr-grid input[type="datetime-local"], .sbgr-grid select, .sbgr-grid textarea { width: 100%; }
+.sbgr-grid .description { margin-top: 4px; }
+.sbgr-grid .sbgr-avatar { width: 40px; height: 40px; margin-left: 10px; vertical-align: middle; }
+
+@media (max-width: 782px) {
+	.sbgr-detail { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+	.sbgr-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Outscraper key */
+.sbgr-key { margin-top: 0; margin-bottom: 24px; }
+.sbgr-key-form { display: flex; flex-wrap: wrap; gap: 12px 8px; align-items: center; margin: 0; }
+.sbgr-key-form .regular-text { width: 26em; max-width: 100%; }
+.sbgr-key-saved { display: inline-flex; align-items: center; min-height: 28px; padding: 0 10px; border: 1px solid var(--sbui-ok-line, #c0ef7e); border-radius: 999px; background: var(--sbui-ok-soft, #effcdd); color: var(--sbui-ok, #4a7c04); font-weight: 600; }
+.sbgr-key-warn { color: var(--sbui-warn, #8a6500); }
+.sb-ui-bar + .sb-tweaks-grid { margin-top: 24px; }
+
+/* Add business popup */
+.sb-tweaks-dialog.sbgr-find-dialog { width: min(680px, calc(100vw - 32px)); max-width: none; }
+.sbgr-find__row { display: flex; gap: 8px; }
+.sbgr-find__row input[type="search"] { flex: 1 1 auto; width: auto; min-width: 0; }
+.sbgr-find__note { margin: 6px 0 14px; color: var(--sbui-text-3, #80857a); font-size: 12px; }
+.sbgr-find__list { display: grid; gap: 8px; max-height: min(52vh, 460px); overflow-y: auto; }
+.sbgr-find__list:empty { display: none; }
+.sbgr-find__busy { display: flex; gap: 8px; align-items: center; margin: 4px 0; color: var(--sbui-text-2, #4c5148); }
+.sbgr-find__busy .spinner { float: none; margin: 0; }
+.sbgr-find__empty { margin: 4px 0; color: var(--sbui-text-2, #4c5148); }
+.sbgr-find__error { margin: 4px 0; color: var(--sbui-danger, #b32d2e); }
+.sbgr-pick {
+	display: flex;
+	gap: 12px;
+	align-items: flex-start;
+	padding: 12px 14px;
+	border: 1px solid var(--sbui-border, #e1e4db);
+	border-radius: var(--sbui-r, 8px);
+	background: var(--sbui-surface, #fff);
+	cursor: pointer;
+}
+.sbgr-pick:hover { border-color: var(--sbui-border-strong, #c8ccc0); }
+.sbgr-pick.is-picked { border-color: var(--sbui-green, #85df07); background: var(--sbui-green-soft, #effcdd); }
+.sbgr-pick.is-added { cursor: default; opacity: .7; }
+.sbgr-pick input[type="checkbox"] { flex: none; margin: 2px 0 0; }
+.sbgr-pick__text { display: grid; gap: 2px; min-width: 0; }
+.sbgr-pick__name { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; color: var(--sbui-text, #16171d); }
+.sbgr-pick__line { overflow-wrap: anywhere; }
+.sbgr-pick__tag { padding: 1px 8px; border-radius: 999px; background: var(--sbui-surface-2, #f8f9f5); color: var(--sbui-text-2, #4c5148); font-size: 11px; font-weight: 600; }
+.sbgr-pick__tag.is-added { background: var(--sbui-ok-soft, #effcdd); color: var(--sbui-ok, #4a7c04); }
+
+/* Room to breathe in the Settings cards (Sam: a little cramped) */
+.sbgr-settings-grid .sb-tweaks-card__desc { margin-bottom: 16px; }
+.sbgr-preview > p { margin: 20px 0 14px; }
+.sbgr-preview .notice { margin: 0 0 16px; }
+.sbgr-key-card .sbgr-key-warn { margin: 0 0 16px; }
+
+/* Reset everything: what to erase */
+.sbgr-erase { display: grid; gap: 8px; margin: 4px 0 16px; }
+.sbgr-erase__row { display: flex; gap: 12px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--sbui-border, #e1e4db); border-radius: var(--sbui-r, 8px); cursor: pointer; }
+.sbgr-erase__row input[type="checkbox"] { flex: none; margin: 2px 0 0; }
+.sbgr-erase__row > span { display: grid; gap: 2px; min-width: 0; }
+.sbgr-erase__note { color: var(--sbui-text-3, #80857a); font-size: 12px; }
+.sbgr-erase__row.is-locked { cursor: default; opacity: .6; }
+
+/* No key yet: the warning across the top */
+.sbgr-key-missing a { font-weight: 600; }

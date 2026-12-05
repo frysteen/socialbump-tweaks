@@ -20,11 +20,13 @@ Fourteen features in three groups, each with its own switch:
 - Conditional Logic, under the SocialBUMP group in the Bricks Conditions panel:
   ACF Relationship, ACF Repeater, Bricks Content, Post Type, WooCommerce
   Archive Display.
+- Builder Tweaks (December 2026; these three were in Extras): AT Stylesheet Live
+  Reload, Auto calc() in CSS, Clean Builder Panels. Things that change how the
+  builder itself works while you edit.
 - Extras: ACF Loop Sorting (repeater and relationship loops, each with its own
-  setting), ACF Gallery Loop, AT Stylesheet Live Reload, Bricks Variables in
-  Admin (colour palette and global variables, each with its own setting),
-  Clean Builder Panels, Default To WP Editor, Gutenberg Block Styles, Hide
-  Unpublished ACF Posts.
+  setting), ACF Gallery Loop, Bricks Variables in Admin (colour palette and
+  global variables, each with its own setting), Default To WP Editor,
+  Gutenberg Block Styles, Hide Unpublished ACF Posts.
 
 The module requires Bricks (the framework checks the active theme, because
 themes load after plugins and BRICKS_VERSION is not defined while modules
@@ -270,3 +272,47 @@ card shows on the Extras page with both switches. Called directly, enqueue()
 queued global-variables.min.css with its filemtime as the version and skipped
 color-palettes.min.css, which is 0 bytes on the hub. Not yet seen switched on
 in a browser.
+
+## Auto calc() in CSS (December 2026)
+
+Sam, 5 December 2026. features/css-calc-wrap, Builder Tweaks (was Extras), on by default.
+Advanced Themer's autoformat (calc, clamp, min, max, var, px to rem) only runs
+on the panel's input fields when you leave them (builder.js), never in a code
+editor. Bricks' Custom CSS box (main.min/control-code, its own bundled
+CodeMirror 5) and AT's CSS editors (AT's own CodeMirror 5) are all CodeMirror
+5, which leaves each editor on its .CodeMirror wrapper, so calc-wrap.js,
+printed inline on wp_footer in the builder's main window
+(bricks_is_builder_main), watches the page with a MutationObserver and
+listens to each editor's inputRead. Typing ; at the end of a declaration in
+a css, scss, sass or less editor wraps a value that is one maths expression
+in calc(): operands joined by * or / anywhere, or + and - with a space either
+side, each a number, a length, var() or another function. Left alone: values
+already calc(), clamp(), min() or max(); shorthands (0 var(--x) * 2);
+properties where / or spaces are their own syntax (font, grid*, aspect-ratio,
+border radii, background*, mask*, border-image*, src, content, inset,
+transition*, animation*). !important stays outside. The wrap is its own undo
+step (origin sbcalc), run just after the keystroke so it isn't merged into the
+typing. Also (Sam, 5 December 2026, as AT and Bricks add the ; when you pick
+a property): typing ; just before an existing ; steps over it; moving off a
+line (cursorActivity: Enter, arrows, a click) or leaving the editor (blur)
+wraps the line left; and Enter just before a trailing ; is dropped and
+pressed again at the end of the line, so the ; stays put. Tested in a real
+CodeMirror 5.65 with Playwright: type ;, step over, Enter, arrow down, blur,
+undo, shorthand and aspect-ratio left alone, Enter mid-line unchanged. Sam confirmed
+in the builder on 5 December 2026 that stepping over the ; and Enter both
+wrap. Tab is
+left alone: AT's editor shortcuts (r + Tab for
+%root% and the rest) all use it. window.sbCalcWrapTest( prop, value ) gives
+the result without an editor, for testing.
+
+## Builder Tweaks group (December 2026)
+
+Sam, 5 December 2026: Extras had become a catch-all, so the features that
+change the builder itself moved to their own group and page, Builder Tweaks
+(group builder, between Conditional Logic and Extras): AT Stylesheet Live
+Reload, Auto calc() in CSS, Clean Builder Panels. Only their 'section'
+changed; switches and settings are keyed by feature id, so nothing was reset.
+A group with no saved switch is on unless the module sets 'default' => false
+(SB_Tweaks_Features::group_states()), so sites that update get the new group
+switched on. Default To WP Editor and Gutenberg Block Styles stay in Extras:
+they work on posts and front-end output, not the builder screen.

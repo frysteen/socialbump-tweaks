@@ -8,7 +8,7 @@ return [
 	'title'       => 'AT Stylesheet Live Reload',
 	'description' => 'Saving a WPCodeBox stylesheet in Advanced Themer reloads it in open front-end tabs, as saving in WPCodeBox does. Follows each stylesheet\'s Autoreload Changes setting.',
 	'type'        => 'tweak',
-	'section'     => 'extras',
+	'section'     => 'builder',
 	'default'     => true,
 
 	// Both plugins have loaded by the time features boot (plugins_loaded).

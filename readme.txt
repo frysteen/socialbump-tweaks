@@ -4,7 +4,7 @@ Tags: admin, tweaks, modules
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 0.6.14
+Stable tag: 0.7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -19,6 +19,12 @@ module that cannot run on a site hides itself.
 Modules are being moved across one at a time from the plugins they used to be.
 
 == Changelog ==
+
+= 0.7.0 =
+* New module, Google Reviews (hidden on every site until allowed from the hub, then off until switched on): Google reviews pulled from Outscraper into the site, kept up to date on a schedule, with business details, a backup file, the [sb-reviews] shortcode, Elementor tags, and Bricks dynamic data tags with a Google Reviews query loop. Each business has a short name that picks it in shortcodes and Bricks tags, as its Place ID does. Add business searches Google in a popup and adds one or more businesses at once. With Admin Columns Pro, the review list gets Star rating, Review date, Business, Source and Reply columns you can filter by, such as 3 stars or more. Sync reviews runs in a progress window; a full sync of every review, for one business or all, is set apart in red. Backups keep which business each review belongs to. The Outscraper key is entered on its Settings page and kept encrypted. Replaces the SocialBUMP Google Reviews snippet in WPCodeBox: switch the snippet off and every review and setting carries over.
+* Site Kit: new Clamp Calculator page: a table of fluid size variables, each a name plus a size on the smallest and largest screen, worked out as clamp() in rem. They are saved into Bricks in a SocialBUMP category, and it only ever changes the variables it made; without Bricks they are added to the site as :root CSS. The page shows the default screen widths and root size with a link to change them in Bricks, marks settings changed from the default, and gives each variable a copy button for var(--name).
+* Site Kit: new Admin Settings feature, Variables in WPCodeBox, which suggests CSS variables as you type in WPCodeBox (after --, inside var() or while typing a value): Bricks global variables and palette colours, Core Framework's variables where it is active, and the Clamp Calculator's on sites without Bricks.
+* Bricks: new Builder Tweaks page for the features that change the builder itself. AT Stylesheet Live Reload and Clean Builder Panels move there from Extras, with their settings kept. New there: Auto calc() in CSS, which wraps maths in calc() in the builder's CSS editors when you type ; or leave the line.
 
 = 0.6.14 =
 * Bricks Tweaks: new Extras feature, Bricks Variables in Admin (off by default). Loads the site's Bricks colour palette and global variables CSS in wp-admin, so admin styles can use var(--primary), var(--text-xs) and the rest. Each file has its own switch.

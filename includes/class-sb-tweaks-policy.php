@@ -22,8 +22,12 @@ class SB_Tweaks_Policy {
 
 	const OPTION = 'sb_tweaks_policy';
 
-	/** Modules a site doesn't get until the hub allows them. */
-	const OFF_BY_DEFAULT = [ 'email_signatures' ];
+	/**
+	 * Modules a site doesn't get until the hub allows them. Google Reviews
+	 * too (Sam, 17 November 2026): only on the sites he chooses, so clients
+	 * can't use it unless he allows it.
+	 */
+	const OFF_BY_DEFAULT = [ 'email_signatures', 'google_reviews' ];
 
 	/** Each module's limits until the hub sets them: key => number, 0 for no limit. */
 	const LIMITS = [

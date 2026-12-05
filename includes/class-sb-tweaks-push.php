@@ -36,21 +36,26 @@ class SB_Tweaks_Push {
 	/** Where the hub keeps what it last sent each site: host => policy (SB_Tweaks_Policy::clean()). */
 	const POLICIES = 'sb_tweaks_policies';
 
-	/** What a site is allowed, as the hub last sent it, else the defaults. */
+	/**
+	 * What a site is allowed, as the hub last sent it, else the defaults: one
+	 * entry for every module the hub has. A module the last list didn't name
+	 * (it was sent before that module existed) gets its default, as the site
+	 * itself does, so the Modules count and ticks match what the site gets
+	 * (Sam, 17 November 2026: some sites said 6 of 6, others 5 of 7).
+	 */
 	public static function policy_for( $host ) {
-		$all = (array) get_option( self::POLICIES, [] );
-
-		if ( isset( $all[ $host ] ) && is_array( $all[ $host ] ) ) {
-			return SB_Tweaks_Policy::clean( $all[ $host ] ) + [ 'sent' => (int) ( $all[ $host ]['sent'] ?? 0 ) ];
-		}
-
+		$all     = (array) get_option( self::POLICIES, [] );
+		$stored  = ( isset( $all[ $host ] ) && is_array( $all[ $host ] ) ) ? $all[ $host ] : [];
+		$sent    = SB_Tweaks_Policy::clean( $stored );
 		$modules = [];
 
 		foreach ( array_keys( SB_Tweaks_Modules::instance()->all() ) as $id ) {
-			$modules[ $id ] = ! in_array( $id, SB_Tweaks_Policy::OFF_BY_DEFAULT, true );
+			$modules[ $id ] = array_key_exists( $id, $sent['modules'] ) ? $sent['modules'][ $id ] : ! in_array( $id, SB_Tweaks_Policy::OFF_BY_DEFAULT, true );
 		}
 
-		return SB_Tweaks_Policy::clean( [ 'modules' => $modules ] ) + [ 'sent' => 0 ];
+		$sent['modules'] = $modules;
+
+		return $sent + [ 'sent' => (int) ( $stored['sent'] ?? 0 ) ];
 	}
 
 	/**

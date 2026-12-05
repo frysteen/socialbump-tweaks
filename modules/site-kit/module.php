@@ -49,6 +49,10 @@ return [
 			'title'       => 'Admin Settings',
 			'description' => 'How the WordPress admin looks and who gets to use it.',
 		],
+		'tools'       => [
+			'title'       => 'Clamp Calculator',
+			'description' => 'Fluid size variables, saved into Bricks or added to the site\'s CSS.',
+		],
 	],
 
 	'menu'        => [
